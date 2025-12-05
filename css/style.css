@@ -1,0 +1,524 @@
+@import url('https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Roboto:wght@700&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    /* 1rem = 10px */
+}
+
+body {
+    margin: 2rem;
+    font-family: 'Gamja Flower', cursive;
+    background: linear-gradient(135deg, #87CEEB, #000000);
+    color: #ffdd02;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Alinhar car de quiz no centro da tela */
+    background: linear-gradient(to bottom, #87CEEB 0%, #B0E0E6 40%, #98FB98 100%);
+    position: relative;
+<<<<<<< HEAD
+    padding: 1rem;
+}
+
+header {
+    width: 100%;
+}
+
+header p {
+    font-size: 1.6rem;
+    margin: 0.8rem 0 0 0;
+=======
+  
+>>>>>>> 0e8e3d6fb8f94e814440ce2bfa375912a6a0a841
+}
+
+
+
+/* Container com entrada dramática */
+.container {
+    background: rgba(0, 0, 0, 0.95);
+<<<<<<< HEAD
+    padding: 2rem 2rem;
+=======
+    padding: 0.1rem;
+>>>>>>> 0e8e3d6fb8f94e814440ce2bfa375912a6a0a841
+    border-radius: 30px;
+    width: 70%;
+    max-width: 700px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    border: 12px solid #ffdd02;
+    box-shadow: 0 0 60px rgba(255, 221, 2, 0.9);
+    animation: entrada 1.5s ease-out forwards;
+    position: relative;
+    z-index: 10;
+}
+
+#quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    min-height: 0;
+}
+
+#quiz.hidden {
+    display: none;
+}
+
+#result {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    font-size: 2.0rem;
+    width: 100%;
+    min-height: 0;
+}
+
+#result.show {
+    display: flex;
+}
+
+#progress-text {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+#question {
+    font-size: 2.6rem;
+    margin: 0.5rem 0;
+}
+
+#nextBtn,
+#restartBtn {
+    margin-bottom: 1rem;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.progress {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+@keyframes entrada {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+
+    80% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Título com efeito de TV antiga */
+header h1 {
+    font-size: 3.5rem;
+    text-shadow: 6px 6px 0 #000;
+    animation: tv 8s infinite;
+    margin: 0;
+}
+
+@keyframes tv {
+
+    0%,
+    100% {
+        text-shadow: 6px 6px 0 #000, 0 0 20px #ffdd02;
+    }
+
+    2% {
+        text-shadow: 6px 6px 0 #000, 0 0 40px #ffdd02, 0 0 60px #ffdd02;
+    }
+}
+
+
+
+/* Botões com animação de pulo quando aparecem */
+.options button {
+    background: #ffdd02;
+    color: #000;
+    border: none;
+    padding: 1.3rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s;
+    animation: pulaBotao 0.6s ease-out forwards;
+    transform-origin: bottom;
+}
+
+@keyframes pulaBotao {
+    0% {
+        transform: translateY(100px) scale(0);
+        opacity: 0;
+    }
+
+    70% {
+        transform: translateY(-20px) scale(1.1);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Resposta certa = explosão de donuts + Woo-hoo */
+.options button.correct {
+    background: #60bf60 !important;
+    animation: acerto 1s ease-out forwards;
+}
+
+@keyframes acerto {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.4) rotate(10deg);
+        box-shadow: 0 0 50px #60bf60;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Resposta errada = D'oh! gigante */
+.options button.wrong {
+    background: #ff4444 !important;
+    animation: erro 0.8s;
+}
+
+@keyframes erro {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-15px);
+    }
+
+    75% {
+        transform: translateX(15px);
+    }
+}
+
+/* Botão Próxima com pulso */
+.btn {
+    background: linear-gradient(45deg, #ffdd02, #ffaa00);
+    color: #000 !important;
+    border: 3px solid #000;
+    padding: 0.9rem 2.2rem;
+    /* menor e mais elegante */
+    font-size: 1.15rem;
+    /* tamanho confortável */
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 0 auto;
+    display: block;
+    width: fit-content;
+    box-shadow:
+        0 10px 0 #000,
+        0 0 40px rgba(255, 221, 2, 0.9),
+        inset 0 4px 10px rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: pulsoForte 2s infinite;
+}
+
+.btn:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: linear-gradient(45deg, #ffff00, #ffdd02);
+    box-shadow:
+        0 20px 0 #000,
+        0 0 60px rgba(255, 221, 2, 1);
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #000;
+}
+
+/* Efeito de brilho passando */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.7s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+/* Animação de pulsar forte */
+@keyframes pulsoForte {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 10px 0 #000, 0 0 40px rgba(255, 221, 2, 0.9);
+    }
+
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 15px 0 #000, 0 0 70px rgba(255, 221, 2, 1);
+    }
+}
+
+/* Quando desabilitado */
+.btn:disabled {
+    background: #666 !important;
+    border-color: #333;
+    color: #999 !important;
+    box-shadow: none;
+    animation: none;
+    transform: none;
+}
+
+
+/* ===== TELA FINAL – ESPAÇAMENTO ===== */
+#result h2 {
+    font-size: 2.6rem;
+    margin: 0.5rem 0;
+    font-weight: bold;
+}
+
+#result p {
+    margin: 0.5rem 0;
+}
+
+#score {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #ffdd02;
+    margin: 0.5rem 0;
+}
+
+#message {
+    font-size: 1.8rem;
+    min-height: 60px;
+    padding: 0.5rem 1rem;
+    line-height: 1.4;
+}
+
+/* Garante que o botão fique bem posicionado */
+#result .btn {
+    margin-top: 1rem !important;
+    padding: 0.9rem 2.2rem;
+    font-size: 1.15rem;
+}
+
+/* Espaço extra no celular pequeno */
+@media (max-width: 480px) {
+    #result {
+        gap: 1.2rem;
+    }
+
+    #result h2 {
+        font-size: 2.2rem;
+    }
+
+    #result .btn {
+        margin-top: 1.2rem !important;
+        padding: 0.8rem 1.8rem;
+        font-size: 1rem;
+    }
+
+    #message {
+        min-height: 80px;
+        padding: 0 1rem;
+    }
+}
+
+/* Confetes amarelos no final (se acertar 12+) */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ffdd02;
+    animation: confetti 4s linear forwards;
+}
+
+@keyframes confetti {
+    0% {
+        transform: translateY(-100px) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(120vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile extra (telas muito pequenas) */
+@media (max-width: 380px) {
+    .container {
+        padding: 1.2rem 1rem;
+        border-width: 8px;
+        gap: 0.8rem;
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    header p {
+        font-size: 1.2rem;
+    }
+
+    .options button {
+        padding: 0.9rem;
+        font-size: 1rem;
+    }
+}
+
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    margin: 0;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(255, 221, 2, 0.3);
+}
+
+.social-btn {
+    width: 5rem;
+    height: 5rem;
+    background: #ffdd02;
+    color: #3a3a3a;
+    font-size: 3.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 8px 0 #000;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+
+
+.social-btn:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 0 #000;
+
+}
+
+
+/* Cores específicas (opcional – fica mais bonito) */
+.social-btn.github:hover {
+    background: #333;
+    color: #fff;
+}
+
+.social-btn.instagram:hover {
+    background: #E4405F;
+    color: #fff;
+}
+
+.social-btn.linkedin:hover {
+    background: #0077B5;
+    color: #fff;
+}
+
+
+.footer-text {
+    color: #ffdd02;
+    font-size: 1.8rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+footer {
+    width: 100%;
+}
+
+/* GARANTE QUE FUNCIONE NO CELULAR */
+@media (max-width: 480px) {
+<<<<<<< HEAD
+    .main-wrapper {
+        gap: 2rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .container,
+    .footer {
+        border-width: 10px;
+    }
+
+    .social-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+    }
+=======
+    .main-wrapper { gap: 2rem; padding: 1.5rem 1rem; }
+    .container, .footer { border-width: 10px; }
+    .social-btn { width: 60px; height: 60px; font-size: 28px; }
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.main-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;    /* ← isso faz o card ficar no meio da tela */
+    align-items: center;
+    padding: 20px;              /* espaço nas bordas */
+    box-sizing: border-box;
+}
+
+.container, .footer {
+    max-width: 560px;           /* ← card menor */
+    width: 90%;
+>>>>>>> 0e8e3d6fb8f94e814440ce2bfa375912a6a0a841
+}
